@@ -4,8 +4,10 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char]);
 
+// A game marked "hidden" in games.json is left out: its page still builds and opens
+// from a direct link or QR code, but no menu offers it.
 export function renderRoster(games) {
-  return games.map((game, index) => {
+  return games.filter((game) => !game.hidden).map((game, index) => {
     const info = game.lobby || {};
     const art = info.image
       ? `<img src="${escapeHtml(info.image)}" alt="${escapeHtml(info.imageAlt || game.title)}" width="600" height="600" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />`
