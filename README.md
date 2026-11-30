@@ -22,7 +22,7 @@ one-page design sheets ("verb sheets") are in [`design/`](design/README.md).
 
 ## Chana’s birthday game
 
-**חיים בצבע** is at `/chana` (https://matanbob.com/kids/chana). A host creates a room on the main screen; guests sort 52 works on their phones, submit, then review the correct exhibition dates and names together. See [event setup and scoring](design/chana-birthday.md). It shares the existing Railway PostgreSQL service.
+**חיים בצבע** is at `/chana` (https://matanbob.com/kids/chana). It is hidden: the lobby and the "more games" links leave it out, so it opens only from its link or a QR code. A host creates a room on the main screen; guests sort 52 works on their phones, submit, then review the correct exhibition dates and names together. See [event setup and scoring](design/chana-birthday.md). It shares the existing Railway PostgreSQL service.
 
 ## Claude’s page
 
@@ -70,7 +70,9 @@ and outline bookkeeping stay bounded; match state and physics bodies still reset
 
 - `games.json` — the one list of games: page, title, colour, published artifact URL. The
   Vite config, the "more games" links on every intro card and the artifact build all read
-  it, so adding a game touches one file plus its own page and source.
+  it, so adding a game touches one file plus its own page and source. `"hidden": true`
+  keeps a game's page built and reachable by its address but out of the lobby and the
+  "more games" links.
 - Addresses have no `.html` suffix. Each game is still its own HTML file (`page` in
   `games.json`); the server resolves `/chana` to `chana.html`, and `src/kit/clean-url.js`
   shortens an older `.html` link in the address bar without a reload. Links between

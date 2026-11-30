@@ -154,6 +154,7 @@
       "id": "chana",
       "page": "chana.html",
       "path": "/chana",
+      "hidden": true,
       "emoji": "🎨",
       "title": "חנה גולדברג",
       "short": "סדר היצירות",

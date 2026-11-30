@@ -2,7 +2,8 @@
 
 A Hebrew birthday game for phones and a shared host screen, at `/chana`
 (`/kids/chana` through matanbob.com; older `.html` links and QR codes still open).
-It appears in the main game roster.
+It is hidden (`"hidden": true` in `games.json`): the main game roster and the other
+games' "more games" links leave it out, so guests reach it only by its link or QR code.
 
 ## Running the birthday
 

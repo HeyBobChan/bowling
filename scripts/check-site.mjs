@@ -8,7 +8,8 @@ const root = resolve(import.meta.dirname, '..');
 const { games } = JSON.parse(readFileSync(resolve(root, 'games.json'), 'utf8'));
 const output = resolve(root, 'dist');
 const lobby = readFileSync(resolve(output, 'index.html'), 'utf8');
-assert.equal((lobby.match(/class="game-card"/g) || []).length, games.length);
+const listed = games.filter((g) => !g.hidden);
+assert.equal((lobby.match(/class="game-card"/g) || []).length, listed.length);
 assert.ok(!lobby.includes('<!-- GAME_'), 'Unrendered roster placeholder');
 assert.ok(!lobby.includes('<script'), 'The lobby should not load a game engine');
 assert.equal(new Set(games.map((g) => g.page)).size, games.length, 'Duplicate game entry');
@@ -17,8 +18,12 @@ assert.equal(new Set(games.map((g) => g.id)).size, games.length, 'Duplicate game
 for (const game of games) {
   assert.notEqual(game.page, 'index.html', 'The index is reserved for the roster');
   assert.equal(game.path, `/${game.page.replace(/\.html$/, '')}`, 'Games are linked without the .html suffix');
-  assert.ok(lobby.includes(`href="${game.path}"`), `Missing roster link: ${game.id}`);
-  assert.ok(lobby.includes(`id="title-${game.id}"`), `Missing accessible title: ${game.id}`);
+  if (game.hidden) {
+    assert.ok(!lobby.includes(`href="${game.path}"`), `Hidden game listed in the roster: ${game.id}`);
+  } else {
+    assert.ok(lobby.includes(`href="${game.path}"`), `Missing roster link: ${game.id}`);
+    assert.ok(lobby.includes(`id="title-${game.id}"`), `Missing accessible title: ${game.id}`);
+  }
   const html = readFileSync(resolve(output, game.page), 'utf8');
   assert.ok(html.includes('class="game-home" href="/"'), `Missing return link: ${game.id}`);
   assert.ok(html.includes('<script type="module"'), `Missing game script: ${game.id}`);
@@ -31,4 +36,4 @@ for (const page of ['index.html', ...games.map((g) => g.page)]) {
     assert.ok(existsSync(file) || existsSync(`${file}.html`), `${page}: missing ${url}`);
   }
 }
-console.log(`Site verified: roster, ${games.length} game pages, return links, and all HTML asset references.`);
+console.log(`Site verified: roster (${listed.length} listed, ${games.length - listed.length} hidden), ${games.length} game pages, return links, and all HTML asset references.`);
