@@ -1,0 +1,135 @@
+:root { --ink: #083f4d; --paper: #fffaf0; --pink: #e53561; --font: Arial, sans-serif; }
+body {
+  color: var(--ink); font: bold 18px var(--font); text-align: center; user-select: none;
+  display: flex; flex-direction: column; align-items: center; touch-action: none;
+}
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 20; opacity: .19;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 188 188' xmlns='http://www.w3.org/2000/svg' width='188' height='188'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='.85' d='M0 0h188v188H0z'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+svg { display: block; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+#heading { margin-top: clamp(12px, 3vh, 44px); }
+h1 { width: min(83vw, 86vh, 830px); margin: 0 auto; filter: drop-shadow(-1px 4px 0 #0b5e651c); }
+#heading p { font-size: clamp(17px, 2.5vh, 26px); line-height: 1.3; margin: .3em auto .45em; padding-inline: 14px; }
+#heading b { color: #ce2250; }
+#rink { flex: 1; min-height: 0; width: min(100%, 132vh, 1480px); position: relative; }
+#game { width: 100%; height: 100%; touch-action: none; }
+#controls { margin: clamp(4px, .6vh, 12px) 0 clamp(16px, 4vh, 52px); }
+#intro { position: relative; padding: 0; overflow: visible; background: none; }
+.overlay button {
+  color: white; border: solid 4px var(--ink); border-radius: 25px 32px 24px 29px / 34px 25px 32px 24px;
+  font-size: clamp(24px, 3.7vh, 38px); box-shadow: 1px 6px 0 var(--ink);
+  background: #e3315a; padding: .34em 1.45em .41em; transform: rotate(-1.5deg);
+  display: flex; align-items: center; justify-content: center; gap: .5em;
+}
+.overlay button:hover { background: #cc204b; }
+#startBtn svg { width: .86em; }
+#startBtn::before, #startBtn::after {
+  content: ""; position: absolute; width: 1.25em; height: 1.15em; left: -1.9em;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 45'%3E%3Cpath stroke='%23ffb72a' stroke-width='6' stroke-linecap='round' d='M16 4L36 17M5 25L30 25M24 41L37 33'/%3E%3C/svg%3E");
+}
+#startBtn::after { left: auto; right: -1.9em; transform: scaleX(-1); }
+.keys, .finger { margin-top: clamp(18px, 3.5vh, 36px); font-size: clamp(16px, 2.3vh, 22px); }
+.keys { display: flex; justify-content: center; gap: 2em; }
+.keys kbd { padding: 2px 9px; margin-left: 4px; background: #fffefa; border-radius: 8px 6px; box-shadow: 0 2px var(--ink); }
+.keys span:first-child kbd { font-family: Arial, sans-serif; letter-spacing: -1px; }
+.finger, .touch .keys, #stats, #pause, body:not(.playing) #touch { display: none; }
+.touch .finger { display: block; padding-inline: 16px; }
+body .game-home, #mute, #pause {
+  position: fixed; top: 16px; color: var(--ink); background: var(--paper);
+  border: 2.5px solid var(--ink); box-shadow: 0 3px var(--ink); font-size: 16px;
+  border-radius: 14px 12px; cursor: pointer; z-index: 12;
+}
+body .game-home { left: 20px; transform: rotate(-2deg); }
+#mute, #pause { width: 44px; height: 44px; box-sizing: border-box; align-items: center; justify-content: center; right: 20px; }
+#mute { transform: rotate(3deg); }
+#mute svg, #pause svg { width: 25px; stroke: currentColor; stroke-width: 2.5; }
+#pause { right: 78px; transform: rotate(-2deg); }
+#pause svg { stroke-width: 5; }
+#mute:hover, #pause:hover, body .game-home:hover { background: #ceeff2; }
+.playing #heading, .playing #intro { display: none; }
+.playing #pause, .playing #stats { display: flex; }
+.playing #controls { margin: 0 0 2vh; }
+.playing .keys { margin: 0; }
+.playing #rink { width: min(100%, 166vh); }
+.playing.touch #controls { height: 88px; }
+.playing.touch .finger { display: none; }
+#stats { height: 76px; align-items: center; gap: clamp(18px, 5vw, 88px); }
+#time { font: bold 38px "Chalkboard SE", Arial, sans-serif; font-variant-numeric: tabular-nums; }
+#time.low { color: var(--pink); }
+#life, #gun { width: clamp(78px, 12vw, 122px); }
+#life svg { stroke: var(--ink); stroke-width: 2.5px; fill: #fe4568; }
+#life .lost { fill: #eedcd4; opacity: .6; }
+#gun { display: flex; gap: 5px; align-items: center; color: var(--accent-dark); font-size: 25px; }
+#gun svg { width: 32px; flex: none; stroke: #048c9f; stroke-width: 5px; }
+.charge { flex: 1; height: 10px; background: white; border: solid 2px; border-radius: 8px; overflow: hidden; }
+.charge i { display: block; height: 100%; background: #10c8cc; transform-origin: left; }
+#touch .tbtn.a {
+  right: 24px; bottom: 14px; width: 70px; height: 70px; background: #b3f0f3; opacity: 1;
+  color: var(--ink); box-shadow: 0 3px var(--ink);
+}
+#touch .tbtn.a.on { transform: translateY(4px); box-shadow: none; }
+.charging #touch .tbtn.a { background: #eee; color: #768682; }
+#result { padding: 72px 10px 16px; background: #fffaf070; }
+.note { border: 4px solid var(--ink); padding: 24px; background: var(--paper); border-radius: 24px 32px; box-shadow: 3px 7px var(--ink); max-width: 480px; }
+.note h2 { margin: 0; font-size: clamp(32px, 6vw, 52px); transform: rotate(-2deg); color: var(--pink); }
+.note button { margin: 20px auto; }
+.note p { line-height: 1.5; margin: 10px auto; }
+.note .other-game { font-size: 16px; margin: 25px auto 0; }
+.paused .other-game, .paused #pause { display: none; }
+@media (max-width: 950px) {
+  #heading { margin-top: 62px; }
+  h1 { width: min(96vw, 75vh); }
+  .playing .game-home { display: none; }
+  #stats { align-self: flex-start; margin-left: 4vw; direction: ltr; margin-right: auto; gap: 6vw; }
+  .paused .game-home, .finished .game-home { display: block; }
+  .paused #stats, .finished #stats { visibility: hidden; }
+}
+@media (max-width: 580px), (max-height: 540px) {
+  body .game-home, #pause, #mute { top: 9px; font-size: 14px; border-width: 2px; }
+  body .game-home { padding: 8px 12px; left: 10px; }
+  #pause, #mute { width: 36px; height: 36px; right: 10px; }
+  #pause { right: 56px; }
+  #mute svg, #pause svg { width: 21px; }
+  #stats { height: 52px; gap: 3vw; margin-left: 2vw; }
+  #time { font-size: 25px; }
+  #gun { font-size: 20px; gap: 3px; }
+  #gun svg { width: 23px; }
+  #gun, #life { width: min(21vw, 94px); }
+  #controls { margin-bottom: 18px; }
+  #heading p { max-width: 350px; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #heading { margin-top: 2px; }
+  h1 { width: min(50vw, 83vh); }
+  #heading p { font-size: 15px; margin: 0; max-width: none; }
+  #controls { margin: 0 0 11px; display: flex; align-items: center; gap: 20px; }
+  #startBtn { font-size: 20px; border-width: 3px; }
+  #startBtn::before, #startBtn::after { display: none; }
+  .keys, .finger { margin: 0; font-size: 14px; gap: 14px; }
+  .finger { max-width: 240px; }
+  .playing.touch #controls { height: 0; margin: 0; }
+  .playing.touch #rink { width: min(76vw, 158vh); }
+  #touch .tbtn.a { width: 56px; height: 56px; right: 8px; }
+  .note { padding: 10px; }
+  .note h2 { font-size: 30px; }
+  .note button { margin: 10px auto; }
+  #result { padding-top: 48px; }
+}
+
+#guide, #guide span { display: flex; align-items: center; justify-content: center; }
+#guide { gap: clamp(10px, 2vw, 24px); font-size: clamp(13px, 2.1vh, 20px); }
+#guide canvas { width: 2em; height: 2em; margin-left: .23em; }
+#remaining, #gun .fireIcon, .flame #gun svg:first-child, .flame #hits { display: none; }
+.flame #gun .fireIcon { display: block; stroke: #933308; stroke-width: 4px; }
+.flame #remaining { display: inline; color: #b0350b; font-size: .84em; }
+.flame .charge i { background: #ff7923; }
+.flame #touch .tbtn.a { background: #ffe7a4; }
+@media (max-width: 510px) {
+  #guide { font-size: clamp(11px, 3.35vw, 15px); gap: 1.8vw; }
+  #guide canvas { margin-left: .1em; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #guide { font-size: 12px; }
+}

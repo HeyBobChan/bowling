@@ -53,3 +53,9 @@ h2 { font-size: 1.6875rem; line-height: 1.3; letter-spacing: -.7px; font-weight:
 }
 /* Jaffa's original drawing belongs to its monochrome pencil world. */
 .game-card[href$="/jaffa"] .game-art img { filter: grayscale(1); }
+/* Frame the rink in the middle of the original portrait page. */
+.game-card[href$="/ice"] img { object-fit: cover; object-position: 50% 56%; transform: scale(1.12); }
+/* Keep the restaurant drawing centered on its customers and pink counter. */
+.game-card[href$="/cook"] img { object-fit: cover; object-position: 50% 35%; }
+/* The two characters in the middle of the portrait page, the three eyes under them. */
+.game-card[href$="/eyes"] img { object-fit: cover; object-position: 50% 55%; }
