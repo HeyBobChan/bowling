@@ -151,6 +151,63 @@
       }
     },
     {
+      "id": "ice",
+      "page": "ice.html",
+      "path": "/ice",
+      "emoji": "⛸️",
+      "title": "מרדף על הקרח",
+      "short": "מרדף על הקרח",
+      "accent": "#087784",
+      "accentDark": "#064956",
+      "artifact": null,
+      "lobby": {
+        "genre": "החלקה ובריחה",
+        "description": "האיש עם הלאסו רודף אחריכם! מחליקים על הקרח, יורים כדי להקפיא אותו ומתחמקים במשך דקה שלמה.",
+        "image": "/drawings/ice-chase.png",
+        "imageAlt": "הציור המקורי של הילד והאיש עם הלאסו על משטח החלקה בטוש טורקיז",
+        "tint": "#d5f4f3",
+        "action": "עולים לקרח"
+      }
+    },
+    {
+      "id": "cook",
+      "page": "cook.html",
+      "path": "/cook",
+      "emoji": "🍩",
+      "title": "הטבח הזריז",
+      "short": "הטבח הזריז",
+      "accent": "#c73573",
+      "accentDark": "#762566",
+      "artifact": null,
+      "lobby": {
+        "genre": "בישול ופעולה",
+        "description": "מכינים דונאטס, מגישים ללקוחות ומגינים על החתול! תצליחו לעצור את ההמבורגר החייזרי 20 פעמים?",
+        "image": "/drawings/cook-restaurant.png",
+        "imageAlt": "המסעדה, הטבח והחתול בטוש ורוד על דף מחברת",
+        "tint": "#ffe5ec",
+        "action": "מתחילים לבשל"
+      }
+    },
+    {
+      "id": "eyes",
+      "page": "eyes.html",
+      "path": "/eyes",
+      "emoji": "👁️",
+      "title": "העיניים המפלצתיות",
+      "short": "העיניים המפלצתיות",
+      "accent": "#96700a",
+      "accentDark": "#5f4605",
+      "artifact": null,
+      "lobby": {
+        "genre": "קרב ולייזרים",
+        "description": "עיניים מפלצתיות יורות לייזר ביער! בוחרים דמות, חזקה ממש או מהפנטת, מתחמקים מהקרניים ואוספים נצנצים.",
+        "image": "/drawings/eyes-monsters.webp",
+        "imageAlt": "הציור המקורי: שתי הדמויות לבחירה, שלוש עיניים מפלצתיות ועצי היער, בעט שחור, ירוק וזהב",
+        "tint": "#fff6d1",
+        "action": "יוצאים ליער"
+      }
+    },
+    {
       "id": "chana",
       "page": "chana.html",
       "path": "/chana",

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>מרדף על הקרח</title>
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <path id="flake" d="M0 -23V23 M-20 -11L20 11 M-20 11L20 -11 M-6 -18L0 -13 6 -19 M-6 19L0 13 6 18 M-19 -3L-12 -7 -13 -15 M18 3L12 7 13 15 M-19 3L-12 7 -13 15 M19 -3L12 -7 13 -15"/>
+      <path id="spark" d="M0 -18Q2 -3 14 0Q2 2 0 18Q-3 2 -14 0Q-2 -3 0 -18Z"/>
+      <path id="heart" d="M16 28C8 22 1 15 2 9C3 1 11 0 16 8C20 -1 30 2 30 10Q30 17 16 28Z"/>
+    </defs>
+  </svg>
+  <header id="heading">
+    <h1 aria-label="מרדף על הקרח">
+      <svg viewBox="0 0 790 135" aria-hidden="true">
+        <g stroke="#119aa5" stroke-width="4">
+          <use href="#flake" transform="translate(35 54) rotate(-17) scale(1.27)"/>
+          <use href="#flake" transform="translate(749 74) rotate(13) scale(1.18)"/>
+        </g>
+        <g fill="#ffce47" stroke="#ed9621" stroke-width="3">
+          <use href="#spark" transform="translate(56 99) rotate(9) scale(.77)"/>
+          <use href="#spark" transform="translate(709 27) rotate(8) scale(.83)"/>
+        </g>
+        <!-- Hand-lettered from right to left, with rounded marker strokes. -->
+        <g transform="rotate(-2 395 66)" stroke-width="15">
+          <g transform="translate(62 0) scale(.91 1)">
+            <path stroke="#e53561" d="M676 92Q681 23 650 39L641 44M630 36L646 49 629 93M678 92L653 91
+            M604 91Q608 38 600 37L567 36 M545 35L505 36M538 38L536 94
+            M482 117Q486 42 480 39Q474 32 451 36Q438 37 443 60L455 61"/>
+            <path stroke="#064956" d="M406 35Q401 81 388 86L360 96M364 38L382 85
+            M334 91Q355 34 340 36L306 38 305 16
+            M264 95Q267 46 264 38L219 36M221 64L220 94
+            M193 90Q205 57 197 37L156 38M158 66L157 115
+            M134 91Q137 39 128 37L97 38 M75 92L74 39 29 38 28 92"/>
+          </g>
+        </g>
+      </svg>
+    </h1>
+    <p>מחליקים <b>60 שניות</b>, מתחמקים מהלאסו ויורים כדי להקפיא את הרודף!</p>
+    <div id="guide">
+      <span><canvas data-item="plus"></canvas>עוד לב</span>
+      <span><canvas data-item="minus"></canvas>רודף 6 שניות</span>
+      <span><canvas data-item="fuel"></canvas>להביור ל־10 שניות</span>
+    </div>
+  </header>
+  <div id="stats" dir="ltr">
+    <div id="life" aria-label="לבבות">
+      <svg viewBox="0 0 104 32" aria-hidden="true"><use href="#heart"/><use x="36" href="#heart"/><use x="72" href="#heart"/></svg>
+    </div>
+    <strong id="time">1:00</strong>
+    <div id="gun">
+      <svg viewBox="-26 -26 52 52" aria-hidden="true"><use href="#flake"/></svg>
+      <svg class="fireIcon" viewBox="-30 -32 60 64" aria-label="להביור"><path d="M-3 -28Q16 -17 13 -4L21 -10C35 23 3 31 -12 22Q-31 13 -17 -11L-13 -2Q-3 -12 -3 -28Z" fill="#ff6526"/><path d="M-6 19Q-15 14 2 -8Q20 19 1 20Z" fill="#ffe44b" stroke="none"/></svg>
+      <span id="remaining"></span>
+      <span id="hits">0</span>
+      <span class="charge"><i></i></span>
+    </div>
+  </div>
+  <main id="rink">
+    <canvas id="game" aria-label="משטח ההחלקה"></canvas>
+  </main>
+  <footer id="controls">
+    <div id="intro" class="overlay">
+      <button id="startBtn">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M6 3Q6 0 10 2L29 14Q32 16 28 19L9 30Q5 31 5 27Z"/></svg>
+        מתחילים!
+      </button>
+    </div>
+    <div class="keys">
+      <span><kbd>← ↑ ↓ →</kbd> החלקה</span>
+      <span><kbd>רווח</kbd> ירי</span>
+    </div>
+    <div class="finger">גוררים כדי להחליק ולוחצים על הכפתור כדי לירות</div>
+  </footer>
+  <button id="pause" aria-label="השהיה" title="השהיה (P)"><svg viewBox="0 0 24 24"><path d="M8 4L7 20M17 4L16 20"/></svg></button>
+  <div id="result" class="overlay hidden">
+    <div class="note">
+      <h2 id="verdict"></h2>
+      <p id="detail"></p>
+      <button id="restartBtn">עוד סיבוב!</button>
+      <p class="other-game"></p>
+    </div>
+  </div>
+  <script type="module" src="/src/ice.js"></script>
+</body>
+</html>

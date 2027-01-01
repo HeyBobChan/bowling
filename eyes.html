@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>העיניים המפלצתיות</title>
+  <link rel="icon" href="data:,">
+  <style>
+    html, body { background: #fefdf8; }
+    #app canvas { width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+    body:not(.playing) .hud.badge, body:not(.playing) #power { visibility: hidden; }
+    .hud.badge { background: #fefdf8; }
+    #hearts { letter-spacing: 3px; direction: ltr; }
+    #hearts .lost { opacity: .22; filter: grayscale(1); }
+
+    /* the glitter star: fills as you collect, glows when the super is ready */
+    #power {
+      top: 70px; right: 22px; width: clamp(96px, 16vw, 150px); height: 16px;
+      border: 3px solid var(--accent-dark); border-radius: 12px 10px 13px 11px; background: #fefdf8;
+      transform: rotate(-1deg); direction: ltr;
+    }
+    #power i { display: block; height: 100%; width: 0; border-radius: 8px; background: repeating-linear-gradient(115deg, #d6ae2c 0 7px, #f6dd7a 7px 12px); }
+    #power::after { content: '⭐'; position: absolute; right: -15px; top: -11px; font-size: 24px; }
+    #power.ready { animation: glow .45s ease-in-out infinite alternate; }
+    @keyframes glow { from { box-shadow: 0 0 0 0 rgba(214, 174, 44, .9); } to { box-shadow: 0 0 0 9px rgba(214, 174, 44, 0); transform: rotate(-1deg) scale(1.08); } }
+
+    #bossbar {
+      top: 74px; left: 50%; transform: translateX(-50%) rotate(.6deg); width: min(46vw, 380px);
+      text-align: center; font-weight: 900; font-size: clamp(14px, 2.2vw, 19px); color: #1f1d26;
+    }
+    #bossbar b { display: block; height: 16px; margin-top: 2px; border: 3px solid #1f1d26; border-radius: 10px 12px 9px 13px; background: #fefdf8; overflow: hidden; direction: ltr; }
+    #bossbar i { display: block; height: 100%; width: 100%; background: #ff2d55; transition: width .15s ease-out; }
+
+    #intro { background: rgba(254, 253, 248, .86); padding-top: 84px; gap: 8px; }
+    #picks { display: flex; gap: clamp(10px, 3vw, 34px); justify-content: center; flex-wrap: wrap; margin: 4px 0 8px; }
+    .pick {
+      position: relative; background: #fff; border: 3px solid var(--ink); border-radius: 6px 9px 5px 8px;
+      padding: 6px 12px 10px; cursor: pointer; color: var(--ink); transition: transform .12s ease-out;
+      display: flex; flex-direction: column; align-items: center; width: clamp(128px, 22vw, 190px); outline: none;
+    }
+    .pick i { font-style: normal; font-weight: 900; font-size: clamp(20px, 3vw, 28px); line-height: 1; }
+    .pick canvas { width: clamp(104px, 17vw, 150px); height: clamp(88px, 14.5vw, 128px); display: block; }
+    .pick b { font-size: clamp(17px, 2.5vw, 22px); }
+    .pick span { font-size: clamp(12px, 1.7vw, 15px); color: #5d5646; }
+    .pick[aria-checked="true"] {
+      border-color: var(--accent); border-width: 5px; transform: rotate(-2deg) scale(1.07);
+      box-shadow: 0 6px 0 rgba(31, 29, 38, .2);
+    }
+    .pick:focus-visible { box-shadow: 0 0 0 4px var(--accent); }
+    .overlay button:disabled { opacity: .5; }
+    #hint {
+      bottom: 14px; left: 50%; transform: translateX(-50%);
+      font-size: clamp(13px, 2vw, 17px); font-weight: 700; color: #5d5646;
+      background: rgba(254, 253, 248, .9); border-radius: 12px; padding: 4px 14px; white-space: nowrap;
+    }
+    @media (max-width: 720px) {
+      #intro { padding-top: 128px; }
+      /* the phone buttons own the bottom of the screen: hearts and the hint go up top */
+      #hearts.badge.tc { top: 16px; bottom: auto; letter-spacing: 0; }
+      #power { top: 64px; }
+      #bossbar { top: 118px; width: 56vw; }
+      #hint { top: 122px; bottom: auto; white-space: normal; text-align: center; width: 60vw; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"><canvas id="game"></canvas></div>
+
+  <div id="score" class="hud badge tr">✨ 0</div>
+  <div id="wave" class="hud badge tl">גל 1</div>
+  <div id="hearts" class="hud badge tc"></div>
+  <div id="power" class="hud" role="img" aria-label="כוכב הנצנצים"><i></i></div>
+  <div id="bossbar" class="hud hidden">העין הענקית<b><i></i></b></div>
+  <div id="msg" class="hud msg"></div>
+  <div id="hint" class="hud hidden"></div>
+
+  <div id="intro" class="overlay">
+    <h1>👁️ העיניים המפלצתיות</h1>
+    <p>עיניים מפלצתיות <b>יורות לייזר</b> ביער. בוחרים דמות ונלחמים!</p>
+    <div id="picks" role="radiogroup" aria-label="בחירת דמות">
+      <div class="pick" role="radio" tabindex="0" data-char="strong" aria-checked="true"><i>1</i><canvas></canvas><b>חזקה ממש</b><span>נוגחת, והעיניים עפות כמו כדורים</span></div>
+      <div class="pick" role="radio" tabindex="0" data-char="hypno" aria-checked="false"><i>2</i><canvas></canvas><b>מהפנטת</b><span>עין מהופנטת יורה לייזר על החברות שלה</span></div>
+    </div>
+    <button id="startBtn">יאללה, נלחמים!</button>
+    <p class="tip">קו מקווקו = העין מכוונת אליכם · <b>פס אדום = לזוז מהר!</b> · אוספים נצנצים: כוכב מלא = <b>מכת־על</b></p>
+    <p class="tip keys">זזים: <kbd>← ↑ ↓ →</kbd> · מתקיפים: <kbd>רווח</kbd> · זינוק דרך הלייזר: <kbd>Shift</kbd> · בטלפון: ג׳ויסטיק ושני כפתורים</p>
+    <p class="tip other-game"></p>
+  </div>
+
+  <div id="pause" class="overlay hidden">
+    <h1>פסק זמן</h1>
+    <p>העיניים מחכות לכם ביער</p>
+    <button data-action="resume">ממשיכים!</button>
+  </div>
+
+  <div id="gameover" class="overlay hidden">
+    <h1 id="goTitle"></h1>
+    <p class="big-score" id="finalScore"></p>
+    <p id="goDetail"></p>
+    <p id="bestScore"></p>
+    <div class="row">
+      <button id="restartBtn">עוד פעם!</button>
+      <button class="alt" data-action="pick">להחליף דמות</button>
+    </div>
+    <p class="tip other-game"></p>
+  </div>
+
+  <script type="module" src="/src/eyes.js"></script>
+</body>
+</html>
